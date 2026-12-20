@@ -5,7 +5,7 @@
 		http://mojo.codehaus.org/versions-maven-plugin/rule/2.0.0
 		http://mojo.codehaus.org/versions-maven-plugin/xsd/rule-2.0.0.xsd">
 	<rules>
-		<rule groupId="javax.servlet" comparisonMethod="maven">
+		<rule groupId="jakarta.servlet" comparisonMethod="maven">
 			<ignoreVersions>
 				<ignoreVersion type="regex">.*\-b\d+</ignoreVersion>
 			</ignoreVersions>
