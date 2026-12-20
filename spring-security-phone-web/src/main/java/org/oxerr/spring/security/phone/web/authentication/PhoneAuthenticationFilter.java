@@ -1,7 +1,7 @@
 package org.oxerr.spring.security.phone.web.authentication;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.oxerr.spring.security.phone.authentication.PhoneAuthenticationToken;
 import org.springframework.security.authentication.AuthenticationServiceException;

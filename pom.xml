@@ -13,16 +13,14 @@
 	</parent>
 	<groupId>org.oxerr.spring.security.phone</groupId>
 	<artifactId>spring-security-phone</artifactId>
-	<version>2.0.4-SNAPSHOT</version>
+	<version>3.0.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 	<name>Spring Security Phone</name>
 	<description>Login via phone number &amp; verification code.</description>
 	<url>https://oxerr.org/spring-security-phone</url>
 	<inceptionYear>2016</inceptionYear>
 	<properties>
-		<maven.compiler.source>1.8</maven.compiler.source>
-		<maven.compiler.target>1.8</maven.compiler.target>
-		<spring-security.version>5.7.14</spring-security.version>
+		<spring-security.version>6.5.11</spring-security.version>
 	</properties>
 	<modules>
 		<module>spring-security-phone-core</module>
@@ -80,9 +78,9 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
-				<groupId>javax.servlet</groupId>
-				<artifactId>javax.servlet-api</artifactId>
-				<version>4.0.1</version>
+				<groupId>jakarta.servlet</groupId>
+				<artifactId>jakarta.servlet-api</artifactId>
+				<version>6.0.0</version>
 			</dependency>
 			<dependency>
 				<groupId>org.springframework.security</groupId>
