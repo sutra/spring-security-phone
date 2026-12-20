@@ -16,6 +16,9 @@
 	<packaging>pom</packaging>
 	<name>Spring Security Phone Samples</name>
 	<description>Spring Security Phone Samples.</description>
+	<properties>
+		<skipPublishing>true</skipPublishing>
+	</properties>
 	<modules>
 		<module>spring-security-phone-samples-helloworld</module>
 	</modules>
