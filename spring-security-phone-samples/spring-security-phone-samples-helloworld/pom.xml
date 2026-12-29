@@ -13,7 +13,7 @@
 	</parent>
 	<artifactId>spring-security-phone-samples-helloworld</artifactId>
 	<properties>
-		<spring-boot.version>3.5.16</spring-boot.version>
+		<spring-boot.version>4.0.10</spring-boot.version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>

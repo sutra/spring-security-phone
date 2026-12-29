@@ -1,6 +1,9 @@
 package org.oxerr.spring.security.phone.authentication;
 
+import java.util.Collection;
+
 import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.util.Assert;
 
@@ -13,7 +16,7 @@ public class PhoneAuthenticationToken extends AbstractAuthenticationToken {
 	private Object credentials;
 
 	public PhoneAuthenticationToken(String number, String code) {
-		super(null);
+		super((Collection<? extends GrantedAuthority>) null);
 		this.principal = number;
 		this.credentials = code;
 		setAuthenticated(false);
