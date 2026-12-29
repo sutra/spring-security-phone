@@ -4,11 +4,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.oxerr.spring.security.phone.authentication.PhoneAuthenticationToken;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.util.Assert;
 
 public class PhoneAuthenticationFilter
@@ -21,7 +22,7 @@ public class PhoneAuthenticationFilter
 	private String codeParameter = SPRING_SECURITY_FORM_CODE_KEY;
 
 	public PhoneAuthenticationFilter() {
-		super(new AntPathRequestMatcher("/login/phone", "POST"));
+		super(PathPatternRequestMatcher.pathPattern(HttpMethod.POST, "/login/phone"));
 	}
 
 	/**

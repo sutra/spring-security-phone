@@ -9,13 +9,16 @@
 	<parent>
 		<groupId>org.oxerr.spring.security.phone</groupId>
 		<artifactId>spring-security-phone</artifactId>
-		<version>3.0.0</version>
+		<version>4.0.0</version>
 	</parent>
 	<groupId>org.oxerr.spring.security.phone.samples</groupId>
 	<artifactId>spring-security-phone-samples</artifactId>
 	<packaging>pom</packaging>
 	<name>Spring Security Phone Samples</name>
 	<description>Spring Security Phone Samples.</description>
+	<properties>
+		<skipPublishing>true</skipPublishing>
+	</properties>
 	<modules>
 		<module>spring-security-phone-samples-helloworld</module>
 	</modules>

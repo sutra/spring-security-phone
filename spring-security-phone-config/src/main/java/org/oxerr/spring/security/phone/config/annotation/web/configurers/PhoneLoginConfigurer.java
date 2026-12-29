@@ -3,11 +3,12 @@ package org.oxerr.spring.security.phone.config.annotation.web.configurers;
 import org.oxerr.spring.security.phone.authentication.PhoneAuthenticationProvider;
 import org.oxerr.spring.security.phone.core.userdetails.PhoneUserDetailsService;
 import org.oxerr.spring.security.phone.web.authentication.PhoneAuthenticationFilter;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.HttpSecurityBuilder;
 import org.springframework.security.config.annotation.web.configurers.AbstractAuthenticationFilterConfigurer;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.RequestMatcher;
 
 public final class PhoneLoginConfigurer<H extends HttpSecurityBuilder<H>>
@@ -28,7 +29,7 @@ public final class PhoneLoginConfigurer<H extends HttpSecurityBuilder<H>>
 	 * {@inheritDoc}
 	 */
 	@Override
-	public void configure(H http) throws Exception {
+	public void configure(H http) {
 
 		// Make sure the filter be registered in
 		// org.springframework.security.config.annotation.web.builders.FilterComparator
@@ -47,7 +48,7 @@ public final class PhoneLoginConfigurer<H extends HttpSecurityBuilder<H>>
 	 * {@inheritDoc}
 	 */
 	@Override
-	public void init(H http) throws Exception {
+	public void init(H http) {
 		super.init(http);
 
 		PhoneAuthenticationProvider authenticationProvider = new PhoneAuthenticationProvider(
@@ -64,7 +65,7 @@ public final class PhoneLoginConfigurer<H extends HttpSecurityBuilder<H>>
 	@Override
 	protected RequestMatcher createLoginProcessingUrlMatcher(
 			String loginProcessingUrl) {
-		return new AntPathRequestMatcher(loginProcessingUrl, "POST");
+		return PathPatternRequestMatcher.pathPattern(HttpMethod.POST, loginProcessingUrl);
 	}
 
 	private void initDefaultLoginFilter(H http) {
